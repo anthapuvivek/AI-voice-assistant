@@ -1,0 +1,21 @@
+from PIL import Image, ImageDraw
+
+# Create a 64x64 blue background
+img = Image.new("RGBA", (64, 64), (37, 99, 235, 255))
+draw = ImageDraw.Draw(img)
+
+# Draw microphone body
+draw.rounded_rectangle((24, 12, 40, 36), radius=8, fill="white")
+
+# Draw microphone stand
+draw.rectangle((30, 36, 34, 48), fill="white")
+
+# Draw microphone base
+draw.arc((20, 20, 44, 44), start=180, end=360, fill="white", width=3)
+draw.line((32, 48, 32, 56), fill="white", width=3)
+draw.line((24, 56, 40, 56), fill="white", width=3)
+
+# Save as favicon.ico
+img.save("favicon.ico", format="ICO")
+
+print("favicon.ico created successfully!")
