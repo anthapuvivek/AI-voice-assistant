@@ -25,7 +25,8 @@ from fastapi.staticfiles import StaticFiles
 
 # Load configuration
 from config import UPLOAD_DIR, CHROMA_DIR, FRONTEND_ORIGIN
-from routes import chat, upload
+from routes import chat, upload, admin, voice
+from database import init_db
 
 # -------------------------------------------------------
 # Logging Configuration
@@ -43,6 +44,9 @@ logger = logging.getLogger("main")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 os.makedirs(CHROMA_DIR, exist_ok=True)
 os.makedirs("static", exist_ok=True)
+
+# Initialize SQL database tables
+init_db()
 
 # -------------------------------------------------------
 # FastAPI App
@@ -78,6 +82,8 @@ app.add_middleware(
 # -------------------------------------------------------
 app.include_router(chat.router, prefix="/chat", tags=["Chat"])
 app.include_router(upload.router, prefix="/upload", tags=["Upload"])
+app.include_router(admin.router, prefix="/admin", tags=["Admin"])
+app.include_router(voice.router, prefix="/voice", tags=["Voice"])
 
 # -------------------------------------------------------
 # Health Check
